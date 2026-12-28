@@ -1,0 +1,44 @@
+kind: game
+title: GIDAM
+summary: 3인칭 백뷰 액션. 졸업작품 개발에 서포터로 참여(개발 중단)
+status: 개발 중단
+label: 게임
+year: 2022
+color: '#a8481a'
+cover: /images/posts/teamproject-gidam/thumb.webp
+facts:
+  기간: 2022.05 – 2022.06
+  엔진: 언리얼
+  형태: 팀
+  맡은 일: 시스템 기획(서포터)
+sections:
+- name: 방향성
+  docs:
+  - id: post
+    title: 프로젝트 정리
+    path: content/posts/teamproject-gidam.md
+    category: 게임 기획
+    note: 블로그에 올린 글
+    pin: true
+    cover: /images/covers/gidam-post.webp
+- name: 기획 문서
+  docs:
+  - id: boss-pattern
+    title: 보스 패턴 시스템 기획서
+    path: content/docs/gidam/boss-pattern.md
+    category: 게임 기획
+    note: 관찰 · 추적 · 공격 등 행동마다의 의도와 로직
+    pin: true
+    cover: /images/covers/gidam-boss-pattern.webp
+  - id: boss-weight
+    title: 보스 가중치 시스템 기획서
+    path: content/docs/gidam/boss-weight.md
+    category: 게임 기획
+    note: 다음 행동을 확률로 고르는 구조
+    cover: /images/covers/gidam-boss-weight.webp
+  - id: boss-core
+    title: 보스 코어 시스템 기획서
+    path: content/docs/gidam/boss-core.md
+    category: 게임 기획
+    note: 패링과 방어로 보스의 균형을 무너뜨리는 구조
+    cover: /images/covers/gidam-boss-core.webp

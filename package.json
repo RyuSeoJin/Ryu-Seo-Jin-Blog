@@ -4,8 +4,10 @@
   "license": "UNLICENSED",
   "private": true,
   "scripts": {
+    "collect": "node scripts/collect.mjs",
+    "predev": "npm run collect",
     "dev": "next dev",
-    "prebuild": "node scripts/build-feed.mjs",
+    "prebuild": "npm run collect && node scripts/build-feed.mjs",
     "build": "next build",
     "start": "next start"
   },
@@ -40,6 +42,7 @@
     "eslint-config-next": "^13.4.7",
     "postcss": "^8.3.11",
     "prettier": "^2.7.1",
+    "read-excel-file": "^9.3.32",
     "typescript": "^5.8.3"
   }
 }

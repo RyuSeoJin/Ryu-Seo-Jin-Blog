@@ -2,26 +2,12 @@ import Link from "next/link"
 import { useRouter } from "next/router"
 import { ReactNode, useEffect, useRef, useState } from "react"
 import { CONFIG } from "site.config"
-import { adminNewPost, getViewer, hasSession, isOwner, login, logout, syncSession, type Viewer } from "src/lib/session"
+import { useIsOwner } from "src/lib/owner"
+import { adminNewPost, getViewer, hasSession, login, logout, syncSession, type Viewer } from "src/lib/session"
+import { useTheme } from "src/lib/theme"
+import { AREAS } from "src/lib/works"
+import { MineProvider, useMine } from "./site/Mine"
 import { GithubIcon, MoonIcon, PenIcon, RssIcon, SunIcon } from "./Icons"
-
-type Theme = "light" | "dark"
-
-export function useTheme(): [Theme, (t: Theme) => void] {
-  const [theme, setThemeState] = useState<Theme>("dark")
-  useEffect(() => {
-    setThemeState((document.documentElement.dataset.theme as Theme) || "dark")
-    const onChange = (e: Event) => setThemeState((e as CustomEvent<Theme>).detail)
-    window.addEventListener("themechange", onChange)
-    return () => window.removeEventListener("themechange", onChange)
-  }, [])
-  const setTheme = (t: Theme) => {
-    document.documentElement.dataset.theme = t
-    try { localStorage.setItem("theme", t) } catch {}
-    window.dispatchEvent(new CustomEvent("themechange", { detail: t }))
-  }
-  return [theme, setTheme]
-}
 
 function ThemeToggle() {
   const [theme, setTheme] = useTheme()
@@ -31,22 +17,6 @@ function ThemeToggle() {
       {theme === "dark" ? <SunIcon /> : <MoonIcon />}
     </button>
   )
-}
-
-/** 지금 보는 사람이 블로그 주인인지 (로그인 정보가 바뀌면 다시 계산) */
-export function useIsOwner(): boolean {
-  const [owner, setOwner] = useState(false)
-  useEffect(() => {
-    const read = () => setOwner(isOwner(CONFIG.profile.github))
-    read()
-    window.addEventListener("sessionchange", read)
-    window.addEventListener("storage", read)
-    return () => {
-      window.removeEventListener("sessionchange", read)
-      window.removeEventListener("storage", read)
-    }
-  }, [])
-  return owner
 }
 
 /** 관리자일 때만 헤더에 보이는 글쓰기 버튼 */
@@ -65,6 +35,7 @@ function Account() {
   const [s, setS] = useState<{ ready: boolean; session: boolean; viewer: Viewer | null }>({ ready: false, session: false, viewer: null })
   const [open, setOpen] = useState(false)
   const box = useRef<HTMLDivElement>(null)
+  const mine = useMine()
 
   useEffect(() => {
     const read = () => setS({ ready: true, session: hasSession(), viewer: getViewer() })
@@ -123,6 +94,11 @@ ${why}`), 100)
             <>
               <a href={adminNewPost} role="menuitem">✏️ 새 글 쓰기</a>
               <a href="/admin" role="menuitem">글 관리 (관리자 화면)</a>
+              {mine.hidden > 0 && (
+                <button role="menuitemcheckbox" aria-checked={mine.on} onClick={mine.toggle}>
+                  {mine.on ? "방문자로 보기" : `숨긴 항목 함께 보기 (${mine.hidden}개)`}
+                </button>
+              )}
             </>
           )}
           <Link href="/guestbook" role="menuitem" onClick={() => setOpen(false)}>방명록 쓰기</Link>
@@ -134,38 +110,50 @@ ${why}`), 100)
   )
 }
 
-export default function Layout({ children }: { children: ReactNode }) {
-  const { pathname, query } = useRouter()
+/** 화면마다 어느 메뉴에 속하는지. 작업물 화면은 페이지가 알려 준 정보(work)로 정합니다 */
+function useArea(): string {
+  const { pathname } = useRouter()
+  if (pathname === "/[slug]") return "/insights"
+  if (pathname.startsWith("/pipelines")) return "/pipelines"
+  return pathname
+}
+
+export default function Layout({ children, area }: { children: ReactNode; area?: string }) {
+  const { pathname } = useRouter()
+  const byPath = useArea()
+  const here = area || byPath
   return (
-    <>
+    <MineProvider>
       <header className="site-header">
-        <div className="container">
-          <Link href="/" className="wordmark" aria-label="홈으로">
-            <i aria-hidden />
-            {CONFIG.blog.title}
-          </Link>
+        <div className="wrap">
+          <Link href="/" className="wordmark" aria-label="첫 화면">{CONFIG.profile.name}<small>{CONFIG.profile.nameEn}</small></Link>
           <nav className="nav" aria-label="주 메뉴">
-            <Link href="/" aria-current={pathname === "/" && !query.tool && !query.p ? "page" : undefined}>글</Link>
-            <Link href="/guestbook" aria-current={pathname === "/guestbook" ? "page" : undefined}>방명록</Link>
-            {/* 메인 화면 안에서 작업대를 엽니다. 주소는 /fx (직접 열면 작업대 전체 화면) */}
-            <Link href={{ pathname: "/", query: { tool: "fx" } }} as="/fx" aria-current={query.tool === "fx" ? "page" : undefined}>FX</Link>
-            <ThemeToggle />
-            <WriteButton />
-            <Account />
+            {AREAS.map((a) => (
+              <Link key={a.href} href={a.href} aria-current={here === a.href ? "page" : undefined}>
+                {a.href === "/projects" ? <>진행 중<span>인 프로젝트</span></> : a.name}
+              </Link>
+            ))}
           </nav>
+          <div className="tools"><ThemeToggle /><WriteButton /><Account /></div>
         </div>
       </header>
-      {/* 페이지가 바뀌면(메인 → 방명록 등) 새 화면이 살짝 떠오르며 나타납니다 */}
+      {/* 화면이 바뀌면 새 화면이 부드럽게 나타납니다 */}
       <main key={pathname} className="page-in">{children}</main>
       <footer className="site-footer">
-        <div className="container">
-          <span>© {CONFIG.since}–{new Date().getFullYear()} {CONFIG.profile.nameEn}</span>
-          <span className="foot-links">
+        <div className="wrap">
+          <div><b>{CONFIG.profile.name}</b>{CONFIG.profile.nameEn}</div>
+          <nav aria-label="아래 메뉴">
+            {AREAS.map((a) => <Link key={a.href} href={a.href}>{a.name}</Link>)}
+            <Link href="/guestbook">방명록</Link>
+            <a href={`https://github.com/${CONFIG.profile.github}`} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </nav>
+          <p>
+            <span>© {CONFIG.since}–{new Date().getFullYear()} {CONFIG.profile.nameEn}</span>
             <a href="/feed"><RssIcon /> RSS</a>
             <a href="/admin">관리자</a>
-          </span>
+          </p>
         </div>
       </footer>
-    </>
+    </MineProvider>
   )
 }

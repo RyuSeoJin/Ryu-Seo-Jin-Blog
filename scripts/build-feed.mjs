@@ -47,10 +47,14 @@ ${items}
 fs.writeFileSync(path.join(process.cwd(), "public", "feed.xml"), xml)
 console.log(`feed.xml: 글 ${posts.length}편`)
 
-// ── 사이트맵: 메인·방명록·도트 이펙트 작업대 + 공개 글 전부 (lastmod 는 글 날짜) ──
+// ── 사이트맵: 메뉴 화면·작업물·방명록·도트 이펙트 작업대 + 공개 글 전부 (lastmod 는 글 날짜) ──
 const latest = all[0]?.date
+// scripts/collect.mjs 가 만든 공개 작업물 (나만 보는 것은 들어 있지 않습니다)
+const { works } = JSON.parse(fs.readFileSync(path.join(process.cwd(), ".generated", "public.json"), "utf8"))
 const pages = [
   { loc: CONFIG.link, lastmod: latest, priority: "1.0" },
+  ...["about", "portfolio", "pipelines", "projects", "insights"].map((p) => ({ loc: `${CONFIG.link}/${p}`, priority: "0.9" })),
+  ...works.flatMap((w) => [{ loc: `${CONFIG.link}/work/${w.id}`, lastmod: w.updated, priority: "0.8" }, ...w.sections.flatMap((s) => s.docs).map((d) => ({ loc: `${CONFIG.link}/work/${w.id}/${d.id}`, lastmod: w.updated, priority: "0.6" }))]),
   { loc: `${CONFIG.link}/guestbook`, priority: "0.6" },
   { loc: `${CONFIG.link}/fx`, priority: "0.5" },
   ...all.map((p) => ({ loc: `${CONFIG.link}/${encodeURIComponent(p.slug)}`, lastmod: p.date, priority: "0.8" })),
@@ -67,6 +71,7 @@ fs.writeFileSync(
 Allow: /
 Disallow: /admin
 Disallow: /api/
+Disallow: /mine
 
 Sitemap: ${CONFIG.link}/sitemap.xml
 `

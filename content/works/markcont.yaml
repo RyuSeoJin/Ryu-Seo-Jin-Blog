@@ -1,0 +1,72 @@
+kind: program
+title: markcont
+summary: 마크다운을 읽기 좋은 문서로 보여 주고, 보던 자리에서 바로 고치는 뷰어. 웹 앱과 Windows · macOS · Linux 프로그램
+status: 배포 후 개선 중
+label: 도구
+color: '#2a62c4'
+live: true
+post: github-markcont
+link: https://ryuseojin.github.io/markcont/
+repo: markcont
+cover: .github/assets/demo.gif
+facts:
+  시작: 2026.11.06
+  플랫폼: 웹 · 데스크톱
+  도구: JavaScript · Tauri
+numbers:
+- - 1.23.1
+  - 최신 버전
+- - '38'
+  - 버전 기록
+- - '4'
+  - 지원 환경
+steps:
+  title: 최근 배포
+  items:
+  - 1.21 · 11.19
+  - 1.22 · 11.19
+  - 1.23 · 12.07
+  - 1.23.1 · 12.08
+  current: 1.23.1 · 12.08
+case:
+  order: 3
+  label: 도구 제작
+  role: 개인 프로젝트, 기획과 개발
+  when: '2026'
+  tool: JavaScript, Tauri
+  question: 가벼운 기획서를 누구나 편하게 읽게 할 수 없을까?
+  did: 표와 흐름도를 문서처럼 보여 주고, 읽던 자리에서 바로 고치는 마크다운 뷰어를 만들었습니다.
+  result: 1.23.1까지 버전 38개, 웹과 데스크톱에서 사용
+sections:
+- name: 방향성
+  docs:
+  - id: intro
+    title: 소개
+    path: README.md
+    category: 도구
+    note: 만든 이유와 할 수 있는 것
+    pin: true
+    cover: /images/covers/markcont-intro.webp
+  - id: features
+    title: 기능 목록
+    path: app/docs/features.md
+    category: 도구
+    cover: /images/covers/markcont-features.webp
+- name: 위키
+  docs:
+  - id: guide
+    title: 사용 안내서
+    path: app/docs/guide.md
+    category: 도구
+    cover: /images/covers/markcont-guide.webp
+  - id: style-rules
+    title: 스타일 규칙
+    path: app/docs/style-rules.md
+  - id: workflow-rules
+    title: 흐름도 규칙
+    path: app/docs/workflow-rules.md
+- name: 작업 기록
+  docs:
+  - id: changelog
+    title: 변경 이력
+    path: app/docs/changelog.md

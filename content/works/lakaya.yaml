@@ -1,0 +1,60 @@
+kind: game
+title: Lakaya
+summary: 연속 처치로 강해지는 3vs3 거점 점령전 3인칭 슈팅. 졸업작품
+status: 완료
+label: 게임
+year: 2023
+color: '#146f68'
+cover: /images/posts/teamproject-lakaya/thumb.webp
+facts:
+  기간: 2023.01 – 2023.11
+  엔진: 언리얼
+  형태: 팀 15명(기획 2명)
+case:
+  order: 1
+  label: 게임 기획
+  role: 팀장(PD), 시스템 · 레벨 · 밸런스 디자인
+  when: 2023.01 – 2023.11
+  tool: Unreal Engine 블루프린트
+  question: 3~5분짜리 한 판에 몰입하게 하려면?
+  did: 연속 처치로 최대 세 번까지 강해지고 쓰러지면 초기화되는 성장 시스템을 기획했습니다. 첫 프로토타입은 블루프린트로 직접 만들어 프로그래머와 맞췄습니다.
+  result: 졸업작품으로 완성해 스토브인디에 출품
+  image: /images/posts/teamproject-lakaya/14.webp
+sections:
+- name: 방향성
+  docs:
+  - id: post
+    title: 프로젝트 정리
+    path: content/posts/teamproject-lakaya.md
+    category: 게임 기획
+    note: 블로그에 올린 글
+    pin: true
+    cover: /images/covers/lakaya-post.webp
+- name: 기획 문서
+  docs:
+  - id: killstreak
+    title: 연속 처치 시스템 기획서
+    path: content/docs/lakaya/killstreak.md
+    category: 게임 기획
+    note: 처치할수록 강해지는 성장 구조와 기획 의도
+    pin: true
+    cover: /images/covers/lakaya-killstreak.webp
+  - id: skill
+    title: 공용 스킬 시스템 기획서
+    path: content/docs/lakaya/skill.md
+    category: 게임 기획
+    note: 스킬의 사용 조건 · 공격 방식 · 처리 방식
+    pin: true
+    cover: /images/covers/lakaya-skill.webp
+  - id: map
+    title: 인게임 맵 기능 통합 기획서
+    path: content/docs/lakaya/map.md
+    category: 게임 기획
+    note: 미니맵과 전체맵에 보여 줄 정보와 시야 규칙
+    cover: /images/covers/lakaya-map.webp
+  - id: status
+    title: 능력치 스테이터스 기획서
+    path: content/docs/lakaya/status.md
+    category: 게임 기획
+    note: 기본 수치와 버프 수치 · 피해 계산식
+    cover: /images/covers/lakaya-status.webp

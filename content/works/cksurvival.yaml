@@ -1,0 +1,22 @@
+kind: game
+title: 청강서바이벌
+summary: 플랫포머 아케이드. 1학년 동아리 제작
+status: 완료
+label: 게임
+year: 2019
+color: '#27668a'
+cover: /images/posts/teamproject-cksurvival/thumb.webp
+facts:
+  기간: '2019.06'
+  엔진: 유니티
+  형태: 팀
+sections:
+- name: 방향성
+  docs:
+  - id: post
+    title: 프로젝트 정리
+    path: content/posts/teamproject-cksurvival.md
+    category: 게임 기획
+    note: 블로그에 올린 글
+    pin: true
+    cover: /images/covers/cksurvival-post.webp

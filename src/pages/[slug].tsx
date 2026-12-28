@@ -1,16 +1,19 @@
 import type { GetStaticPaths, GetStaticProps } from "next"
-import Link from "next/link"
-import ArticleView, { type Nav } from "src/components/ArticleView"
-import { ArrowLeftIcon } from "src/components/Icons"
-import Seo from "src/components/Seo"
+import ArticleView from "src/components/ArticleView"
 import PostSide, { useMedia } from "src/components/PostSide"
+import Seo from "src/components/Seo"
+import Where, { Ends } from "src/components/site/Where"
+import { byTitle, shortTitle, topicOf } from "src/lib/insights"
 import { renderMarkdown, type Heading } from "src/lib/markdown"
 import { getListedPosts, getPostSource, getReachablePosts, type PostMeta } from "src/lib/posts"
+import { getWorks } from "src/lib/server/works"
+import { AREAS, docsOf, workUrl } from "src/lib/works"
 
-type Props = { post: PostMeta; html: string; headings: Heading[]; prev: Nav; next: Nav }
+type Near = { slug: string; title: string }
+type Props = { post: PostMeta; html: string; headings: Heading[]; near: Near[]; about: { href: string; title: string } | null }
 
 // 사이트의 다른 주소와 겹치는 이름은 글 주소로 쓰지 않습니다
-const RESERVED = new Set(["about", "fx", "admin", "feed", "guestbook", "write"])
+const RESERVED = new Set(["about", "fx", "admin", "feed", "guestbook", "write", "portfolio", "pipelines", "projects", "insights", "work", "mine", "w", "repo", "api", "images"])
 
 export const getStaticPaths: GetStaticPaths = async () => ({
   paths: getReachablePosts().filter((p) => !RESERVED.has(p.slug)).map((p) => ({ params: { slug: p.slug } })),
@@ -22,23 +25,24 @@ export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
   if (!src) return { notFound: true }
   const { content, ...post } = src
   const { html, headings } = await renderMarkdown(content)
-  const listed = getListedPosts()
-  const i = listed.findIndex((p) => p.slug === post.slug)
-  const pick = (p?: PostMeta): Nav => (p ? { slug: p.slug, title: p.title } : null)
-  // 목록은 최신순이므로 "이전 글"은 더 오래된 글(i+1)입니다
-  return { props: { post, html, headings, prev: i >= 0 ? pick(listed[i + 1]) : null, next: i >= 0 ? pick(listed[i - 1]) : null } }
+  // 앞 · 다음은 같은 주제 안에서 잇습니다
+  const near = getListedPosts().filter((p) => topicOf(p) === topicOf(post)).sort(byTitle).map(({ slug, title }) => ({ slug, title: shortTitle(title) }))
+  const w = (await getWorks()).find((w) => w.post === post.slug || docsOf(w).some((d) => d.path === `content/posts/${post.slug}.md`))
+  return { props: { post, html, headings, near, about: w ? { href: workUrl(w), title: w.title } : null } }
 }
 
-export default function PostPage({ post, html, headings, prev, next }: Props) {
+export default function PostPage({ post, html, headings, near, about }: Props) {
   // 넓은 화면이면 목차와 댓글을 오른쪽 칸에, 아니면 댓글을 본문 아래에 둡니다
   const wide = useMedia("(min-width: 1200px)")
+  const at = near.findIndex((p) => p.slug === post.slug)
   return (
     <>
       <Seo title={post.title} description={post.summary} path={`/${post.slug}`} image={post.thumbnail || undefined} type="article" date={post.date} />
+      <Where path={[AREAS[4]]} here={shortTitle(post.title)} headings={headings} />
       <div className={wide ? "container article-wrap with-side" : "container article-wrap"}>
         <article className="article">
-          <Link href="/" className="back-btn"><ArrowLeftIcon /> 글 목록으로 돌아가기</Link>
-          <ArticleView post={post} html={html} prev={prev} next={next} showComments={wide === false} />
+          <ArticleView key={post.slug} post={post} html={html} work={about} showComments={wide === false} />
+          {at >= 0 && <Ends items={near.map((p) => ({ href: `/${p.slug}`, name: p.title }))} at={at} up={{ href: "/insights", name: "글 목록" }} />}
         </article>
         {wide && <PostSide headings={headings} />}
       </div>

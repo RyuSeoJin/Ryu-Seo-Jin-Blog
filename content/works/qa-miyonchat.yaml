@@ -1,0 +1,110 @@
+kind: program
+title: 미연시 AI 챗 QA
+summary: 레퍼런스 서비스를 역분석해 검증 대상 앱을 직접 만들고, TC 설계부터 자동화와 결함 주입까지 완주한 QA 포트폴리오
+status: 완료
+label: QA
+color: '#4f46c8'
+repo: QA-VisualNovel-Portfolio
+cover: projects/qa-lab-miyonchat/docs/sut-demo.gif
+facts:
+  대상: 웹 앱(직접 제작)
+  도구: Playwright · Python
+numbers:
+- - '153'
+  - 설계한 테스트 케이스
+- - 157/157
+  - 자동화 통과
+- - 86/86
+  - 확인한 기능 단위
+- - '3'
+  - 찾은 이슈
+steps:
+  title: 진행 단계
+  items:
+  - 레퍼런스 역분석
+  - 기능 골격
+  - 설계 명세
+  - 검증 대상 앱 제작
+  - TC 설계
+  - 자동화
+  - 결함 주입
+  - 리포트
+  - CI
+case:
+  order: 2
+  label: QA
+  role: 개인 프로젝트, 분석부터 자동화까지
+  when: 2026.07 – 2026.08
+  tool: Playwright, Python
+  question: 답이 매번 달라지는 AI 챗은 어떻게 검증할까?
+  did: 실제 서비스를 역분석해 검증할 앱을 직접 만들었습니다. 결함을 일부러 넣어 테스트가 정말 잡아내는지까지 확인했습니다.
+  result: 테스트 케이스 153개, 자동화 157개 전부 통과
+sections:
+- name: 방향성
+  docs:
+  - id: overview
+    title: 프로젝트 개요
+    path: intro/miyonchat-overview.html
+    category: QA
+    note: 왜 직접 만들었는지와 문서 지도
+    cover: /images/covers/qa-miyonchat-overview.webp
+- name: 위키
+  docs:
+  - id: feature-tree
+    title: 기능 골격
+    path: intro/miyonchat-feature-tree.html
+    category: QA
+    note: 구현 기능 단위 86개와 검증유형
+    cover: /images/covers/qa-miyonchat-feature-tree.webp
+  - id: dictionary
+    title: 용어 사전
+    path: intro/miyonchat-dictionary.html
+  - id: system-spec
+    title: 시스템 명세
+    path: projects/qa-lab-miyonchat/spec/design/qa-lab-miyonchat-system-spec.md
+    category: QA
+    cover: /images/covers/qa-miyonchat-system-spec.webp
+- name: QA
+  docs:
+  - id: report
+    title: 자동화 QA 리포트
+    path: intro/miyonchat-report.html
+    category: QA
+    note: 검증유형별 집계와 결함 주입 매트릭스
+    pin: true
+    cover: /images/covers/qa-miyonchat-report.webp
+  - id: tc-design
+    title: TC 설계
+    path: intro/miyonchat-tc-design.html
+    category: QA
+    cover: /images/covers/qa-miyonchat-tc-design.webp
+  - id: tc-sheet
+    title: TC 시트 v1.0
+    path: projects/qa-lab-miyonchat/test-case/qa-lab-miyonchat-tc-v1.0.xlsx
+    category: QA
+    note: 엑셀 파일을 화면에서 바로 열기
+    tab: Test Case
+    cover: /images/covers/qa-miyonchat-tc-sheet.webp
+  - id: traceability
+    title: 추적성 매트릭스
+    path: intro/miyonchat-traceability.html
+    category: QA
+    cover: /images/covers/qa-miyonchat-traceability.webp
+  - id: automation
+    title: 자동화 구성
+    path: intro/miyonchat-automation.html
+    category: QA
+    cover: /images/covers/qa-miyonchat-automation.webp
+  - id: rubric-scores
+    title: 루브릭 점수
+    path: projects/qa-lab-miyonchat/automation/result/rubric-scores.csv
+- name: 직접 해보기
+  docs:
+  - id: app
+    title: 검증 대상 앱 실행
+    path: projects/qa-lab-miyonchat/sut/index.html
+    app: projects/qa-lab-miyonchat/sut
+    category: QA
+    note: 테스트하려고 직접 만든 미연시 챗 앱
+    pin: true
+    cover: /images/covers/qa-miyonchat-app.webp

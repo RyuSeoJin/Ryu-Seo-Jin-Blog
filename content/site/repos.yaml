@@ -1,0 +1,6 @@
+# 작업물을 가져올 공개 레포. 보여 줄 파일은 content/works/*.yaml 또는 그 레포의 site.yaml 에 적습니다.
+# 비공개 레포 이름은 여기에 적지 마세요 (이 레포는 공개입니다). Vercel 환경 변수 SITE_PRIVATE_REPOS 에 적습니다.
+repos:
+- markcont
+- rsj-centralized-control
+- QA-VisualNovel-Portfolio
