@@ -1,0 +1,22 @@
+kind: game
+title: 형섭의 모험
+summary: 친구의 생일을 위해 만든 함정 피하기 아케이드
+status: 완료
+label: 게임
+year: 2018
+color: '#8a5a1e'
+cover: /images/posts/individualproject-hyeongseopadventure/thumb.webp
+facts:
+  기간: '2018.10'
+  엔진: RPG Maker MV
+  형태: 개인
+sections:
+- name: 방향성
+  docs:
+  - id: post
+    title: 프로젝트 정리
+    path: content/posts/individualproject-hyeongseopadventure.md
+    category: 게임 기획
+    note: 블로그에 올린 글
+    pin: true
+    cover: /images/covers/hyeongseop-post.webp

@@ -39,3 +39,7 @@ yarn-error.log*
 /public/feed.xml
 /public/sitemap.xml
 /public/robots.txt
+# generated at build (scripts/collect.mjs)
+/.cache
+/.generated
+/public/w

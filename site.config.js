@@ -10,28 +10,18 @@ const CONFIG = {
     linkedin: "RyuSeoJin",
     github: "RyuSeoJin",
   },
-  // 사이드바 "도구" 목록
-  projects: [
-    { name: "도트 이펙트 작업대", href: "/fx" },
+  // 첫 화면과 인사이트 맨 위에 크게 보여 줄 글 세 편 (글 주소)
+  picks: [
+    "wiki-analysis-hollowknight-depth-design",
+    "wiki-analysis-character-background-design-of-sf",
+    "wiki-study-light-colors-and-emotions",
   ],
-  // 사이드바 "GitHub 레포" 카드 (공개 저장소 이름)
-  //  - note: GitHub 소개 대신 카드에 보여 줄 문구
-  //  - post: 소개글로 쓸 블로그 글 주소 (그 글이 "기록"에도 올라가고, 레포 소개 화면 본문이 됨)
-  repos: [
-    { name: "rsj-centralized-control", post: "github-rsj-centralized-control" },
-    { name: "markcont", post: "github-markcont", note: "마크다운 뷰어 · 편집기" },
-  ],
-  // 메인 상단 방명록 띠 맨 앞에 늘 붙어 있는 주인장 포스트잇
+  // 첫 화면 방명록 띠 맨 앞에 늘 붙어 있는 주인장 포스트잇
   guestbookPinned: "들러 주셔서 고마워요! 한마디 남겨 주세요.",
-  // 메인 "기록" 위쪽 카드 두 개 (글 주소 slug)
-  featured: {
-    project: "teamproject-lakaya", // 대표 프로젝트
-    pick: "wiki-study-light-colors-and-emotions", // 추천 글
-  },
   blog: {
     title: "Ryu Seo Jin",
     description: "레벨 디자이너 류서진의 공부 기록과 포트폴리오",
-    scheme: "dark", // 처음 방문했을 때의 테마: 'light' | 'dark' | 'system'
+    scheme: "light", // 처음 방문했을 때의 테마: 'light' | 'dark' | 'system'
   },
   link: "https://ryuseojin.com",
   since: 2022,

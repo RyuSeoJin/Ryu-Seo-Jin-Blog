@@ -1,0 +1,45 @@
+kind: rule
+title: 중앙 규칙
+summary: 여러 레포가 함께 쓰는 작업 규칙. 여기서만 고치고 각 레포는 core/를 받아 씁니다
+status: 운영 중
+color: '#3f3a8c'
+live: true
+post: github-rsj-centralized-control
+repo: rsj-centralized-control
+facts:
+  시작: 2026.09.07
+  도구: Python · GitHub Actions
+numbers:
+- - '20'
+  - 기본 규칙
+- - '29'
+  - 골라 켜는 모듈
+usedBy:
+- record-tales
+sections:
+- name: 규칙
+  docs:
+  - id: intro
+    title: 소개
+    path: README.md
+    category: 도구
+    note: 왜 만들었고 어떻게 돌아가는지
+    pin: true
+    cover: /images/covers/central-rules-intro.webp
+  - id: writing-style
+    title: 문서 문체
+    path: core/base/rules/doc-write-style.md
+  - id: git-rules
+    title: Git 규칙
+    path: core/base/rules/git-rules.md
+  - id: structure
+    title: 저장소 구조
+    path: core/base/rules/site-structure.md
+  - id: reporting
+    title: 보고와 답변
+    path: core/base/rules/reporting.md
+- name: 관리
+  docs:
+  - id: changelog
+    title: 규칙 변경 이력
+    path: center-change-log.md

@@ -2,6 +2,7 @@ import { useRouter } from "next/router"
 import { useEffect, useRef } from "react"
 import Comments from "src/components/Comments"
 import Seo from "src/components/Seo"
+import Where from "src/components/site/Where"
 
 /** 블로그 전체에 남기는 댓글. GitHub Discussions 의 "guestbook" 토론 하나에 모입니다. */
 export default function Guestbook() {
@@ -27,10 +28,11 @@ export default function Guestbook() {
   return (
     <>
       <Seo title="방명록" description="블로그에 자유롭게 인사나 의견을 남겨 주세요." path="/guestbook" />
+      <Where here="방명록" />
       <div className="container article-wrap" style={{ gridTemplateColumns: "minmax(0, 760px)" }}>
         <article className="article gb-page">
-          <div ref={box} style={{ scrollMarginTop: "calc(var(--header-h) + 16px)" }}>
-            <Comments term="guestbook" title="방명록" discussionReactions board placeholder="한마디를 남겨 주세요. 메인 화면 방명록 띠에 포스트잇으로 붙어요." />
+          <div ref={box} style={{ scrollMarginTop: "calc(var(--header-h) + var(--where-h) + 16px)" }}>
+            <Comments term="guestbook" title="방명록" discussionReactions board placeholder="한마디를 남겨 주세요. 첫 화면 방명록 띠에 포스트잇으로 붙어요." />
           </div>
         </article>
       </div>

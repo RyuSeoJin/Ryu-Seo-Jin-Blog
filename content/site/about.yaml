@@ -1,0 +1,57 @@
+# About me 화면의 내용입니다. 고치면 다음 배포 때 바뀝니다.
+intro: 동선과 시선 유도, 플로우를 고려한 공간 디자인을 지향합니다. 직접 게임을 만들면서 익힌 시선으로 기획의 빈틈을 찾고, 기획과 QA를 도와주는 프로그램도 만듭니다.
+skills:
+- name: 기획
+  items:
+  - 시스템 · 레벨 · 밸런스 디자인
+  - 블루프린트 프로토타입 제작
+  - 일정표와 마일스톤 관리
+  work: lakaya
+- name: 검증
+  items:
+  - 기능 분해와 테스트 케이스 설계
+  - Playwright 자동화
+  - 결함을 넣어 테스트 성능 확인
+  work: qa-miyonchat
+- name: 제작
+  items:
+  - 웹 · 데스크톱 프로그램 개발
+  - AI와 함께 쓰는 작업 규칙 정리
+  - 도트 이펙트 도구 제작
+  work: markcont
+career:
+- when: 2024.09 – 2026.08
+  name: 디케이테크인 모빌리티테스트기술팀
+  role: 카카오 T 퀵 · 배송 QA
+  did:
+  - 고객 앱과 웹, 기사 앱의 오더 생성 · 상태 변경 · 수행 자격 검증
+  - 테스트 시나리오 리뷰, 테스트 케이스 설계와 수행, 회귀 테스트
+  - 이슈 검출과 JIRA 등록 · 추적
+  - 화면에서 재현하기 어려운 상태를 Swagger로 검증
+  - 프로젝트 단어집과 업무 가이드를 만들어 이력 검색 시간을 10분 이상에서 5분 안팎으로 단축
+tools:
+- when: Unreal Engine
+  name: 블루프린트로 캐릭터 이동 구현
+  role: 레벨의 오브젝트와 콜리전 설정, 기본 라이팅 배치
+- when: 테스트
+  name: Swagger · Playwright
+  role: API로 특정 상태를 만들어 검증하고, 반복 확인은 자동화
+- when: 협업
+  name: JIRA · GitHub · Slack
+  role: 이슈와 대시보드 관리, 브랜치 운영, 스레드로 이력과 사양 추적
+activities:
+- when: '2024.01'
+  name: 졸업작품 제작 후기와 개발 경험 발표
+  role: 청강문화산업대학교 고등학생 대상 언리얼 캠프
+- when: '2023.11'
+  name: 청강 크로니클 전시
+  role: Lakaya
+- when: '2022.06'
+  name: 보드게임지도사 2급
+  role: 자격증
+- when: '2019.09'
+  name: 청강 융 · 복합 콘텐츠 창작대회 2등
+  role: The way of Music
+education:
+- when: 2024.02 졸업
+  name: 청강문화산업대학교 게임콘텐츠스쿨

@@ -1,0 +1,20 @@
+kind: program
+title: 도트 이펙트 작업대
+summary: 게임에 쓸 도트 이펙트를 브라우저에서 만들고 확인하는 작업대
+status: 배포됨
+label: 도구
+color: '#a03a6a'
+cover: /images/covers/fx-screen.webp
+facts:
+  플랫폼: 웹
+  도구: JavaScript
+sections:
+- name: 직접 해보기
+  docs:
+  - id: studio
+    title: 작업대 열기
+    src: /fx/index.html
+    category: 도구
+    note: 설치 없이 바로 쓰기
+    pin: true
+    cover: /images/covers/fx-studio.webp

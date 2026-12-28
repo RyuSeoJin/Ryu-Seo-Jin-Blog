@@ -4,6 +4,16 @@ module.exports = {
   outputFileTracingIncludes: {
     "/api/comments": ["./content/posts/*.md"],
     "/api/comments/react": ["./content/posts/*.md"],
+    // 나만 보는 자료는 public/ 이 아니라 이 API 함수에만 담깁니다
+    "/api/works/private": ["./.generated/private.json"],
+  },
+  async redirects() {
+    return [
+      // 예전 첫 화면의 검색 · 분류 주소와 레포 소개 주소를 새 자리로 보냅니다
+      ...["tag", "category", "q"].map((key) => ({ source: "/", has: [{ type: "query", key, value: `(?<${key}>.+)` }], destination: `/insights?${key}=:${key}`, permanent: false })),
+      { source: "/repo/markcont", destination: "/work/markcont", permanent: true },
+      { source: "/repo/rsj-centralized-control", destination: "/work/central-rules", permanent: true },
+    ]
   },
   async rewrites() {
     return [

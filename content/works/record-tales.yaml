@@ -1,0 +1,14 @@
+kind: game
+title: Record Tales
+summary: 중세 길드를 배경으로 한 생산성 게임. 작업 시간을 기록하면 길드가 성장합니다
+status: 개발 중
+label: 게임
+color: '#8a5320'
+live: true
+facts:
+  시작: 2026.04.20
+  장르: 생산성 게임
+  엔진: Unreal Engine 5
+rules:
+- central-rules
+sections: []

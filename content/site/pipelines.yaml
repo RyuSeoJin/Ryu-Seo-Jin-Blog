@@ -1,0 +1,107 @@
+# 파이프라인 화면의 내용입니다. work 는 content/works 의 이름, doc 은 "프로젝트/문서 id" 입니다.
+- id: rules
+  name: 규칙 파이프라인
+  title: 규칙을 한 곳에서 고쳐 모두가 쓰는 파이프라인
+  why: 한 프로젝트에서 고친 규칙이 다른 프로젝트에는 전해지지 않아 결과물이 제각각이었습니다. 규칙은 한 곳에서만 고치고, 각 레포가 받아 쓰도록 나눴습니다.
+  work: central-rules
+  numbers:
+  - - '20'
+    - 기본 규칙
+  - - '29'
+    - 골라 켜는 모듈
+  - - '6'
+    - 단계
+  steps:
+  - name: 규칙 고치기
+    what: 중앙 레포에서만 고칩니다. 바뀐 이유와 받는 쪽이 할 일을 변경 이력에 함께 적습니다.
+    tool: 중앙 규칙 레포
+    output: 규칙과 변경 이력
+    doc: central-rules/changelog
+  - name: 자동 검사
+    what: 특정 프로젝트의 이름이나 파일이 섞이지 않았는지 도구가 확인하고 막습니다.
+    tool: check_rules.py · GitHub Actions
+    output: 검사를 통과한 규칙
+    doc: central-rules/structure
+  - name: 규칙 받기
+    what: 무엇이 바뀌는지 먼저 보고 승인한 뒤 받습니다. 받은 규칙을 몰래 고친 흔적이 있으면 멈춥니다.
+    tool: sync_core.py
+    output: 작업 레포의 core 폴더
+    doc: central-rules/intro
+  - name: 모듈 켜기
+    what: 필요한 모듈만 켭니다. 켜지 않은 모듈은 AI가 읽지 않아 가볍게 쓸 수 있습니다.
+    tool: module.py
+    output: 프로젝트별 규칙 묶음
+    doc: central-rules/intro
+  - name: AI와 작업
+    what: AI가 작업에 맞는 규칙을 골라 읽고 같은 문체와 형식으로 문서와 코드를 만듭니다.
+    tool: Claude Code · Codex
+    output: 형식이 같은 결과물
+    doc: central-rules/writing-style
+  - name: 되돌려 보내기
+    what: 작업하다 찾은 개선점은 중앙으로 돌려보냅니다. 다음에 받을 때 모든 프로젝트에 반영됩니다.
+    tool: 중앙 규칙 레포
+    output: 다음 규칙 개정
+    doc: central-rules/changelog
+  use:
+  - when: 새 프로젝트를 시작할 때
+    how: 이름표 파일을 하나 두고 규칙을 받은 뒤 필요한 모듈만 켭니다.
+  - when: 규칙이 바뀌었을 때
+    how: 작업을 시작하기 전에 한 번 확인하고 승인한 뒤 받습니다.
+  - when: 작업 중 문제를 찾았을 때
+    how: 작업 레포가 아니라 중앙 레포에서 고칩니다.
+- id: qa
+  name: QA 파이프라인
+  title: 분석에서 리포트까지 잇는 QA 파이프라인
+  why: 기능 정의가 흔들린 채 테스트 케이스를 쓰면 뒤의 산출물을 모두 다시 만들어야 합니다. 그래서 단계마다 확인을 받고, 확정된 뒤에만 다음으로 넘어갑니다.
+  work: qa-miyonchat
+  numbers:
+  - - '86'
+    - 기능 단위
+  - - '153'
+    - 테스트 케이스
+  - - '157'
+    - 자동화 통과
+  steps:
+  - name: 자료 수집
+    what: 공식 자료부터 실제 화면까지 모읍니다. 확인되지 않은 값은 추측하지 않고 물음표로 남깁니다.
+    tool: 역분석 · 저작권 점검표
+    output: 서비스별 기능 목록
+    doc: qa-miyonchat/overview
+  - name: 기능 골격
+    what: 여러 서비스의 공통 기능을 계층으로 정리하고 기능마다 검증 방식을 정합니다.
+    tool: Depth 규칙
+    output: 기능 단위 86개
+    doc: qa-miyonchat/feature-tree
+    gate: 골격이 확정되기 전에는 테스트 케이스를 쓰지 않습니다.
+  - name: 명세 확정
+    what: 수치와 판정 기준을 정합니다. 테스트의 기대 결과는 여기 적힌 값만 씁니다.
+    tool: 명세 문서
+    output: 판정 기준
+    doc: qa-miyonchat/system-spec
+  - name: TC 설계
+    what: 기능마다 정상 · 경계 · 예외 · 우회 상황으로 펼치고 엑셀 시트로 뽑습니다.
+    tool: Python · openpyxl
+    output: 테스트 케이스 153개
+    doc: qa-miyonchat/tc-design
+  - name: 자동화
+    what: 사람이 누르던 확인을 코드가 대신합니다.
+    tool: Playwright
+    output: 자동화 157개
+    doc: qa-miyonchat/automation
+  - name: 결함 주입
+    what: 결함 네 가지를 일부러 넣어 테스트가 정말 잡아내는지 확인합니다.
+    tool: 결함 매트릭스
+    output: 탐지 결과
+    doc: qa-miyonchat/traceability
+  - name: 리포트
+    what: 빠짐없이 봤는지와 봤을 때 알아챘는지를 나눠 보고합니다.
+    tool: 리포트 생성 스크립트
+    output: QA 리포트
+    doc: qa-miyonchat/report
+  use:
+  - when: 새 서비스를 테스트할 때
+    how: 골격부터 새로 세우고 같은 순서로 진행합니다.
+  - when: 기능이 바뀌었을 때
+    how: 골격을 먼저 고치고 문서와 시트는 스크립트로 다시 만듭니다.
+  - when: 결과를 공유할 때
+    how: 리포트 링크 하나로 근거 문서까지 이어서 볼 수 있습니다.

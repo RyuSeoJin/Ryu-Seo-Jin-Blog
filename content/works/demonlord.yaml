@@ -1,0 +1,20 @@
+kind: game
+title: 마왕 키우기
+summary: 밸런스와 시뮬레이션 수업에서 엑셀 VBA로 만든 2D 턴제 RPG
+status: 완료
+label: 게임
+year: 2022
+color: '#3f6b3a'
+facts:
+  기간: 2022.04 – 2022.07
+  엔진: Excel VBA
+  형태: 개인
+sections:
+- name: 방향성
+  docs:
+  - id: post
+    title: 프로젝트 정리
+    path: content/posts/individualproject-growupdemonlord.md
+    category: 게임 기획
+    note: 블로그에 올린 글
+    pin: true
