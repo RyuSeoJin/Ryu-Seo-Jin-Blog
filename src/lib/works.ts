@@ -14,6 +14,7 @@ export type DocMeta = {
   src?: string
   path?: string
   tab?: string
+  /** 프로젝트 화면에 먼저 크게 보일 대표 문서 (3개까지) */
   pin?: boolean
   /** 나만 보는 문서 */
   lock?: boolean
@@ -70,6 +71,12 @@ export type About = {
 }
 
 export const docsOf = (w: Work): DocMeta[] => w.sections.flatMap((s) => s.docs)
+/** 먼저 보일 대표 문서 3개와 접어 둘 나머지. 대표를 정하지 않았으면 앞에서부터 3개 */
+export function splitDocs(w: Work): { top: DocMeta[]; rest: DocMeta[] } {
+  const docs = docsOf(w), pins = docs.filter((d) => d.pin)
+  const top = (pins.length ? pins : docs).slice(0, 3)
+  return { top, rest: docs.filter((d) => !top.includes(d)) }
+}
 export const workUrl = (w: { id: string }) => `/work/${w.id}`
 export const docUrl = (w: { id: string }, d: { id: string }) => `/work/${w.id}/${d.id}`
 /** 어느 문서인지 제목만으로 알기 어려우면 프로젝트 이름을 앞에 붙입니다 */
@@ -86,7 +93,7 @@ export const AREAS = [
 ] as const
 export const areaOf = (w: Work): { href: string; name: string } => (w.kind === "rule" ? AREAS[2] : w.live || w.idea ? AREAS[3] : AREAS[1])
 
-const byShow = (a: Work, b: Work) => (a.case?.order || 9) - (b.case?.order || 9) || (b.year || 9999) - (a.year || 9999)
+export const byShow = (a: Work, b: Work) => (a.case?.order || 9) - (b.case?.order || 9) || (b.year || 9999) - (a.year || 9999)
 export const liveWorks = (all: Work[]) =>
   all.filter((w) => w.live).sort((a, b) => Number(b.kind === "game") - Number(a.kind === "game") || Number(a.kind === "rule") - Number(b.kind === "rule"))
 /** 프로젝트 화면 아래 "앞 · 다음"에 이어질 이웃 */

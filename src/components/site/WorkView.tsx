@@ -1,10 +1,10 @@
 import type { Heading } from "src/lib/markdown"
 import Link from "next/link"
-import { areaOf, basicFacts, docsOf, neighbours, pipelinesOf, type Pipeline, type Work } from "src/lib/works"
+import { areaOf, basicFacts, docsOf, neighbours, pipelinesOf, splitDocs, type Pipeline, type Work } from "src/lib/works"
 import Toc from "src/components/Toc"
 import Prose from "./Prose"
 import Where, { Ends } from "./Where"
-import { docHref, docItems, Facts, howItems, ItemList, Lock, Numbers, Steps, tint, workHref, WorkLinks } from "./bits"
+import { docHref, DocShelf, Facts, howItems, ItemList, Lock, Numbers, Steps, tint, workHref, WorkLinks } from "./bits"
 
 type Props = {
   work: Work
@@ -40,7 +40,7 @@ export default function WorkView({ work: w, works, pipes, post, body }: Props) {
             <h1>{w.title}</h1>
             <p>{w.summary}</p>
             <div className="btns">
-              {!body && docs.filter((d) => d.pin).slice(0, 3).map((d, i) => <Link key={d.id} className={i ? undefined : "main"} href={docHref(w, d)}>{d.title}</Link>)}
+              {!body && splitDocs(w).top.slice(0, 1).map((d) => <Link key={d.id} className="main" href={docHref(w, d)}>{d.title}</Link>)}
               <WorkLinks work={w} />
             </div>
           </div>
@@ -56,8 +56,8 @@ export default function WorkView({ work: w, works, pipes, post, body }: Props) {
             {w.steps && <section><h2>{w.steps.title}</h2><Steps steps={w.steps} /></section>}
             {body ? <Prose html={body.html} /> : docs.length > 0 && (
               <section>
-                <h2>문서 {docs.length}개</h2>
-                {w.sections.map((s) => <div key={s.name}><h3 className="group">{s.name}</h3><ItemList items={docItems(w, s.docs)} /></div>)}
+                <h2>대표 문서</h2>
+                <DocShelf work={w} />
               </section>
             )}
           </div>

@@ -35,6 +35,8 @@ sections:
   - id: structure
     title: 저장소 구조
     path: core/base/rules/site-structure.md
+    note: 중앙 규칙과 프로젝트 규칙을 나누는 기준
+    pin: true
   - id: reporting
     title: 보고와 답변
     path: core/base/rules/reporting.md
@@ -43,3 +45,5 @@ sections:
   - id: changelog
     title: 규칙 변경 이력
     path: center-change-log.md
+    note: 언제 무엇을 왜 바꿨는지
+    pin: true

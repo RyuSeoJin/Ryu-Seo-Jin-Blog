@@ -5,7 +5,7 @@ import type { ReactNode } from "react"
 import Seo from "src/components/Seo"
 import { useWorks } from "src/components/site/Mine"
 import Where from "src/components/site/Where"
-import { docHref, docItems, Facts, howItems, ItemList, Lock, Numbers, Steps, tint, workHref, WorkLinks } from "src/components/site/bits"
+import { docHref, DocShelf, Facts, howItems, ItemList, Lock, Numbers, Steps, tint, workHref, WorkLinks } from "src/components/site/bits"
 import { getListedPosts } from "src/lib/posts"
 import { getPipelines, getWorks } from "src/lib/server/works"
 import { basicFacts, docsOf, dots, liveWorks, pipelinesOf, type Pipeline, type Work } from "src/lib/works"
@@ -79,7 +79,7 @@ function Gathered({ work: w, works, pipes, post }: { work: Work; works: Work[]; 
         {how.length > 0 && <section><h3>규칙과 파이프라인</h3><ItemList single items={how} /></section>}
         {w.numbers && <section><h3>핵심 수치</h3><Numbers items={w.numbers} /></section>}
         {w.steps && <section><h3>{w.steps.title}</h3><Steps steps={w.steps} /></section>}
-        {docs.length > 0 && <section className="full"><h3>문서 {docs.length}개</h3>{w.sections.map((s) => <div key={s.name}><h4 className="group">{s.name}</h4><ItemList items={docItems(w, s.docs)} /></div>)}</section>}
+        {docs.length > 0 && <section className="full"><h3>대표 문서</h3><DocShelf work={w} /></section>}
         {post && <section className="full"><h3>관련 글</h3><ItemList single items={[{ href: `/${post.slug}`, mark: "글", title: post.title, note: dots(post.date) }]} /></section>}
       </div>
     </div>

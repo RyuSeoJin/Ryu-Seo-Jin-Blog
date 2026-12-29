@@ -40,7 +40,7 @@ case:
   did: 실제 서비스를 역분석해 검증할 앱을 직접 만들었습니다. 결함을 일부러 넣어 테스트가 정말 잡아내는지까지 확인했습니다.
   result: 테스트 케이스 153개, 자동화 157개 전부 통과
 sections:
-- name: 방향성
+- name: 소개
   docs:
   - id: overview
     title: 프로젝트 개요
@@ -48,7 +48,7 @@ sections:
     category: QA
     note: 왜 직접 만들었는지와 문서 지도
     cover: /images/covers/qa-miyonchat-overview.webp
-- name: 위키
+- name: 참고 자료
   docs:
   - id: feature-tree
     title: 기능 골격
@@ -77,6 +77,8 @@ sections:
     title: TC 설계
     path: intro/miyonchat-tc-design.html
     category: QA
+    note: 정상 · 경계 · 예외 · 우회로 나눈 테스트 기준
+    pin: true
     cover: /images/covers/qa-miyonchat-tc-design.webp
   - id: tc-sheet
     title: TC 시트 v1.0

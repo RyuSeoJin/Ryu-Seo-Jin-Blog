@@ -21,13 +21,13 @@ case:
   result: 졸업작품으로 완성해 스토브인디에 출품
   image: /images/posts/teamproject-lakaya/14.webp
 sections:
-- name: 방향성
+- name: 소개
   docs:
   - id: post
     title: 프로젝트 정리
     path: content/posts/teamproject-lakaya.md
     category: 게임 기획
-    note: 블로그에 올린 글
+    note: 맡은 일과 개발 배경, 플레이 영상
     pin: true
     cover: /images/covers/lakaya-post.webp
 - name: 기획 문서

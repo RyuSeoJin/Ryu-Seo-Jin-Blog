@@ -210,6 +210,20 @@ h1, h2, h3, h4 { line-height: 1.28; letter-spacing: -0.02em; }
 .cards p { font-size: 15px; color: var(--text-2); }
 .cards small { display: block; margin-top: 8px; font-size: 14px; color: var(--muted); }
 .cards a:hover h3, .cards a:hover p { color: var(--accent); }
+.cards.small { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px 22px; }
+.cards.small h3 { font-size: 18px; }
+.cards.small .cover-text { font-size: 22px; }
+/* 프로젝트 화면의 대표 문서와 접어 둔 나머지 */
+.shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 20px; }
+.shelf .cover-text { font-size: 20px; }
+.shelf b { display: block; margin-top: 11px; font-size: 17px; line-height: 1.4; }
+.shelf small { display: block; margin-top: 3px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.shelf a:hover b { color: var(--accent); }
+.shelf a:hover .cover { outline: 2px solid var(--accent); }
+.shelf-more { margin-top: 26px; border-block: 1px solid var(--line); }
+.shelf-more summary { padding: 13px 2px; font-weight: 600; cursor: pointer; }
+.shelf-more summary:hover { color: var(--accent); }
+.shelf-more .items { padding-bottom: 14px; }
 .group-block + .group-block { padding-top: 84px; }
 
 /* ── 진행 중인 프로젝트 ── */
@@ -377,7 +391,7 @@ h1, h2, h3, h4 { line-height: 1.28; letter-spacing: -0.02em; }
   .hero-text { padding-inline: 24px; }
   .hero-wall { height: 380px; overflow: hidden; }
   .best, .picks, .topics section, .about-head, .skills, .history > li { grid-template-columns: minmax(0, 1fr); }
-  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cards, .cards.small { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .topics ul { columns: 1; }
 }
 @media (max-width: 900px) {
@@ -421,4 +435,6 @@ h1, h2, h3, h4 { line-height: 1.28; letter-spacing: -0.02em; }
   .ends .ends-up { grid-column: 1 / -1; grid-row: 2; text-align: center; }
   .ends-next { grid-column: 2; }
 }
-@media (max-width: 520px) { .cards { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) {
+  .cards, .cards.small, .shelf { grid-template-columns: minmax(0, 1fr); }
+}

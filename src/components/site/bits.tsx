@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { CONFIG } from "site.config"
-import { docUrl, dots, workUrl, type DocMeta, type Pipeline, type Work } from "src/lib/works"
+import { docUrl, dots, splitDocs, workUrl, type DocMeta, type Pipeline, type Work } from "src/lib/works"
 import type { Pick3 } from "src/lib/insights"
 
 /** 여러 화면이 함께 쓰는 작은 조각들 */
@@ -36,8 +36,28 @@ export function ItemList({ items, single }: { items: Item[]; single?: boolean })
     </ul>
   )
 }
-export const docItems = (w: Work, docs: DocMeta[]): Item[] => docs.map((d) => ({ href: docHref(w, d), mark: d.ext, title: d.title, note: d.note, lock: d.lock }))
+const KIND: Record<string, string> = { md: "문서", html: "문서", xlsx: "표", csv: "표" }
+export const docItems = (w: Work, docs: DocMeta[]): Item[] => docs.map((d) => ({ href: docHref(w, d), mark: KIND[d.ext] || d.ext, title: d.title, note: d.note, lock: d.lock }))
 export const markOf = (w: Work) => (w.kind === "rule" ? "규칙" : w.kind === "game" ? "게임" : w.label || "도구")
+
+/** 프로젝트의 문서: 대표 3개는 표지로, 나머지는 접어서 */
+export function DocShelf({ work: w }: { work: Work }) {
+  const { top, rest } = splitDocs(w)
+  return (
+    <>
+      <div className="shelf">
+        {top.map((d) => (
+          <Link key={d.id} href={docHref(w, d)}>
+            {d.cover ? <img className="cover" src={d.cover} alt="" loading="lazy" decoding="async" /> : <span className="cover cover-text" style={{ background: w.color }}>{d.title}</span>}
+            <b>{d.title} {d.lock && <Lock />}</b>
+            {d.note && <small>{d.note}</small>}
+          </Link>
+        ))}
+      </div>
+      {rest.length > 0 && <details className="shelf-more"><summary>문서 {rest.length}개 더 보기</summary><ItemList items={docItems(w, rest)} /></details>}
+    </>
+  )
+}
 
 /** 프로젝트가 따르는 규칙과 파이프라인 */
 export function howItems(w: Work, works: Work[], pipes: Pipeline[]): Item[] {

@@ -38,7 +38,7 @@ case:
   did: 표와 흐름도를 문서처럼 보여 주고, 읽던 자리에서 바로 고치는 마크다운 뷰어를 만들었습니다.
   result: 1.23.1까지 버전 38개, 웹과 데스크톱에서 사용
 sections:
-- name: 방향성
+- name: 소개
   docs:
   - id: intro
     title: 소개
@@ -51,13 +51,17 @@ sections:
     title: 기능 목록
     path: app/docs/features.md
     category: 도구
+    note: 화면에 보여 줄 수 있는 것을 예제로 모음
+    pin: true
     cover: /images/covers/markcont-features.webp
-- name: 위키
+- name: 참고 자료
   docs:
   - id: guide
     title: 사용 안내서
     path: app/docs/guide.md
     category: 도구
+    note: 처음 쓰는 사람을 위한 순서별 안내
+    pin: true
     cover: /images/covers/markcont-guide.webp
   - id: style-rules
     title: 스타일 규칙
