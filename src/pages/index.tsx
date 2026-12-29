@@ -72,7 +72,7 @@ export default function Home({ works: shown, pipes, picks, postCount }: Props) {
 
       <section className="band">
         <div className="wrap">
-          <div className="section-head"><h2>직접 설계한 파이프라인</h2><Link className="more" href="/pipelines">활용 방식 보기</Link><p>프로젝트가 바뀌어도 같은 순서와 기준으로 일하려고 만들었습니다.</p></div>
+          <div className="section-head"><h2>직접 설계한 파이프라인</h2><Link className="more" href="/pipelines">파이프라인 전체 보기</Link><p>프로젝트가 바뀌어도 같은 순서와 기준으로 일하려고 만들었습니다.</p></div>
           {pipes.map((p) => <PipelineLine key={p.id} pipe={p} />)}
         </div>
       </section>

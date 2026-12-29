@@ -47,7 +47,7 @@ export function howItems(w: Work, works: Work[], pipes: Pipeline[]): Item[] {
   ]
 }
 
-/** 파이프라인 한 줄: 제목 · 왜 · 단계 선 */
+/** 파이프라인 한 줄: 제목 · 왜 · 단계 선. 단계를 누르면 그 단계 설명으로 바로 갑니다 */
 export function PipelineLine({ pipe }: { pipe: Pipeline }) {
   const href = `/pipelines/${pipe.id}`
   return (
@@ -55,7 +55,16 @@ export function PipelineLine({ pipe }: { pipe: Pipeline }) {
       <div className="section-head"><h3><Link href={href}>{pipe.title}</Link></h3><Link className="more" href={href}>단계별로 보기</Link></div>
       <p>{pipe.why}</p>
       <ol className="track">
-        {pipe.steps.map((s) => <li key={s.name} className={s.gate ? "gate" : undefined}><Link href={href}>{s.name}</Link></li>)}
+        {pipe.steps.map((s, i) => (
+          <li key={s.name}>
+            <Link href={`${href}#step-${i + 1}`}>
+              <span className="track-no">{i + 1}</span>
+              <b>{s.name}</b>
+              <small>{s.output}</small>
+              {s.gate && <em>확정 후 진행</em>}
+            </Link>
+          </li>
+        ))}
       </ol>
     </article>
   )

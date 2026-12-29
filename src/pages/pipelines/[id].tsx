@@ -32,8 +32,8 @@ export default function PipelinePage({ pipe, pipes, works: shown }: Props) {
         <section className="section">
           <div className="section-head"><h2>단계</h2></div>
           <ol className="flow-steps">
-            {pipe.steps.map((s) => (
-              <li key={s.name}>
+            {pipe.steps.map((s, i) => (
+              <li key={s.name} id={`step-${i + 1}`} data-no={i + 1}>
                 <div><h3>{s.name}</h3><p>{s.what}</p></div>
                 <dl className="facts">
                   <div><dt>도구</dt><dd>{s.tool}</dd></div>
